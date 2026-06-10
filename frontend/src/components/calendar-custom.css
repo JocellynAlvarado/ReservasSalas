@@ -1,0 +1,130 @@
+/* ==========================================================================
+   1. CONTENEDOR PRINCIPAL (más ligero)
+   ========================================================================== */
+.calendar-container {
+  font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+  /* height: 100%;
+  overflow: hidden; */
+  background-color: #ffffff;
+  padding: 16px; /* ↓ menos padding */
+  border-radius: 18px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
+}
+
+/* ==========================================================================
+   2. HEADER (más compacto y equilibrado)
+   ========================================================================== */
+.fc .fc-col-header-cell {
+  background-color: #ffffff !important;
+  border-bottom: 1px solid #eef2f7 !important;
+}
+
+.custom-header-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 6px 0; /* ↓ menos altura */
+}
+
+.custom-header-weekday {
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: #94a3b8; /* más suave */
+  margin-bottom: 2px;
+}
+
+.custom-header-daynumber {
+  font-size: 1.1rem; /* ↓ más pequeño */
+  font-weight: 600;
+  color: #0f172a;
+}
+
+/* día actual más sutil */
+.fc .fc-day-today {
+  background-color: rgba(241, 245, 249, 0.6) !important;
+}
+
+/* ==========================================================================
+   3. EVENTOS (más suaves y modernos)
+   ========================================================================== */
+.fc-v-event {
+  border: none !important;
+  border-radius: 12px !important;
+  padding: 4px !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.fc-v-event:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.custom-event-title {
+  font-size: 0.78rem; /* ↓ más compacto */
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.custom-event-time {
+  font-size: 0.7rem;
+  opacity: 0.6;
+}
+
+/* avatars más pequeños */
+.avatar-img {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid white;
+  margin-left: -5px;
+}
+
+/* ==========================================================================
+   4. GRILLA (clave para que NO se vea grande)
+   ========================================================================== */
+.fc-timegrid-slot {
+  height: 28px !important;
+}
+
+.fc .fc-timegrid-slot-label-cushion {
+  font-size: 0.75rem;
+  color: #94a3b8;
+}
+
+/* líneas más suaves */
+.fc th,
+.fc td {
+  border-color: #f1f5f9 !important;
+}
+
+/* menos ruido visual */
+.fc-timegrid-slots tr:nth-child(even) {
+  border-bottom: none !important;
+}
+
+/* ==========================================================================
+   5. TOOLBAR (más minimalista)
+   ========================================================================== */
+.fc .fc-toolbar {
+  margin-bottom: 16px !important;
+}
+
+.fc .fc-toolbar-title {
+  font-size: 1.2rem !important;
+  font-weight: 700;
+}
+
+.fc .fc-button-primary {
+  padding: 6px 12px !important;
+  font-size: 0.8rem !important;
+  border-radius: 10px !important;
+}
+
+.fc {
+  height: 100%;
+}
+
+.fc .fc-scroller {
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+}

@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background-color: #f8fafc;
+}
+
+.fc {
+  font-family: inherit;
+}
+
+.fc-scrollgrid {
+  border: none !important;
+}
+
+.fc-theme-standard td,
+.fc-theme-standard th {
+  border-color: #ececec !important;
+}
+
+.fc-col-header {
+  background: transparent !important;
+}
+
+.fc-col-header-cell {
+  background: transparent !important;
+  border: none !important;
+  padding: 8px !important;
+}
+
+.fc-col-header-cell-cushion {
+  display: flex !important;
+  justify-content: center;
+  align-items: center;
+
+  min-height: 70px;
+
+  background: white;
+
+  border-radius: 16px;
+
+  font-size: 15px;
+  font-weight: 600;
+
+  text-decoration: none !important;
+
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+}
+
+.fc-toolbar {
+  margin-bottom: 24px !important;
+}
+
+.fc-toolbar-title {
+  font-size: 2rem !important;
+  font-weight: 700 !important;
+  color: #111827 !important;
+}
+
+.fc-button {
+  background: white !important;
+  color: #111827 !important;
+
+  border: none !important;
+
+  border-radius: 12px !important;
+
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.fc-button:hover {
+  background: #f3f4f6 !important;
+}
+
+.fc-event {
+  border: none !important;
+
+  border-radius: 18px !important;
+
+  padding: 6px !important;
+
+  font-weight: 500 !important;
+
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+
+.fc-timegrid-slot {
+  height: 40px !important;
+}
+
+.fc-timegrid-now-indicator-line {
+  border-color: #ef4444 !important;
+}

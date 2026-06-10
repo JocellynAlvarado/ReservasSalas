@@ -1,0 +1,93 @@
+import FullCalendar from "@fullcalendar/react";
+import dayGridPlugin from "@fullcalendar/daygrid";
+import interactionPlugin from "@fullcalendar/interaction";
+import timeGridPlugin from "@fullcalendar/timegrid";
+import esLocale from "@fullcalendar/core/locales/es";
+
+import { useEffect, useState } from "react";
+import { obtenerReservas } from "../services/reservaService";
+import { mapearReservasAEventos } from "../services/calendarService";
+
+import "./calendar-custom.css";
+
+export default function Calendar() {
+  const [eventos, setEventos] = useState([]);
+
+  useEffect(() => {
+    cargarReservas();
+  }, []);
+
+  const cargarReservas = async () => {
+    try {
+      const reservas = await obtenerReservas();
+      setEventos(mapearReservasAEventos(reservas));
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  const renderEventContent = (eventInfo) => {
+    const { avatars } = eventInfo.event.extendedProps;
+
+    return (
+      <div className="custom-event-card">
+        <div className="custom-event-title">{eventInfo.event.title}</div>
+        <div className="custom-event-time">{eventInfo.timeText}</div>
+
+        {/* Renderizado de Avatares apilados estilo UI moderna */}
+        {avatars && avatars.length > 0 && (
+          <div className="custom-event-avatars">
+            {avatars.slice(0, 3).map((src, i) => (
+              <img
+                key={i}
+                src={src}
+                alt="avatar"
+                className="avatar-img"
+                style={{ zIndex: 3 - i }}
+              />
+            ))}
+          </div>
+        )}
+      </div>
+    );
+  };
+
+  return (
+    <div className="calendar-container">
+      <FullCalendar
+        plugins={[dayGridPlugin, timeGridPlugin, interactionPlugin]}
+        locale={esLocale}
+        initialView="timeGridWeek"
+        events={eventos}
+        allDaySlot={false}
+        slotDuration="00:30:00"
+        slotMinTime="08:00:00"
+        slotMaxTime="18:00:00"
+        scrollTime="08:00:00"
+        nowIndicator={true}
+        height="75vh"
+        expandRows={false}
+        headerToolbar={{
+          left: "prev,next",
+          center: "title",
+          right: "today,timeGridWeek,timeGridDay",
+        }}
+        eventContent={renderEventContent}
+        dayHeaderClassNames="custom-th-reset" /* Mantiene la clase para aplicar el colchón de separación */
+        dayHeaderContent={(arg) => {
+          const diaSemana = arg.date.toLocaleDateString("es-ES", {
+            weekday: "long",
+          });
+          const numeroDia = arg.date.getDate();
+
+          return (
+            <div className="custom-header-cell">
+              <span className="custom-header-weekday">{diaSemana}</span>
+              <span className="custom-header-daynumber">{numeroDia}</span>
+            </div>
+          );
+        }}
+      />
+    </div>
+  );
+}
