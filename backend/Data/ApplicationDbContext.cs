@@ -16,4 +16,13 @@ public class ApplicationDbContext : DbContext
     public DbSet<Sala> Salas => Set<Sala>();
 
     public DbSet<Recurso> Recursos => Set<Recurso>();
+
+    public DbSet<Rol> Rol => Set<Rol>();
+
+    public DbSet<Usuario> Usuario => Set<Usuario>();
+    
+
+    
+
+
 }

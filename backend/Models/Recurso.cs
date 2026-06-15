@@ -10,5 +10,5 @@ public class Recurso
 
     public string Nombre { get; set; } = string.Empty;
 
-    public string Tipo { get; set; } = string.Empty;
+    public string? Estado { get; set; } = "Disponible";
 }
