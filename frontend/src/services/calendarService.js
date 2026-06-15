@@ -13,16 +13,13 @@ export const mapearReservasAEventos = (reservas) => {
     start: reserva.fechaInicio,
     end: reserva.fechaFin,
     backgroundColor: colores[index % colores.length],
-    borderColor: "transparent", // Quitamos el borde por defecto para usar sombras
+    borderColor: "transparent",
     extendedProps: {
-      // Suponiendo que tu reserva tiene un array de URLs de fotos de perfil.
-      // Si no lo tiene, puedes dejarlo como array vacío por ahora.
-    //   avatars: reserva.avatars || [
-    //     "https://i.pravatar.cc/100?img=1",
-    //     "https://i.pravatar.cc/100?img=2",
-    //     "https://i.pravatar.cc/100?img=3"
-    //   ],
-      horarioTexto: `${reserva.horaInicio || ''} - ${reserva.horaFin || ''}` 
-    }
+      solicitante: reserva.solicitante,
+      descripcion: reserva.descripcion,
+      sala: reserva.nombreSala,
+
+      horarioTexto: `${reserva.horaInicio || ""} - ${reserva.horaFin || ""}`,
+    },
   }));
 };

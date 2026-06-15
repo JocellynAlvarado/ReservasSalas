@@ -83,7 +83,7 @@
    4. GRILLA (clave para que NO se vea grande)
    ========================================================================== */
 .fc-timegrid-slot {
-  height: 28px !important;
+  height: 28px !important; /* 🔥 antes 35px */
 }
 
 .fc .fc-timegrid-slot-label-cushion {

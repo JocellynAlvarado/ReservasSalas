@@ -3,7 +3,7 @@ import dayGridPlugin from "@fullcalendar/daygrid";
 import interactionPlugin from "@fullcalendar/interaction";
 import timeGridPlugin from "@fullcalendar/timegrid";
 import esLocale from "@fullcalendar/core/locales/es";
-
+import ReservaModal from "./ReservaModal";
 import { useEffect, useState } from "react";
 import { obtenerReservas } from "../services/reservaService";
 import { mapearReservasAEventos } from "../services/calendarService";
@@ -11,6 +11,8 @@ import { mapearReservasAEventos } from "../services/calendarService";
 import "./calendar-custom.css";
 
 export default function Calendar() {
+  const [selectedEvent, setSelectedEvent] = useState(null);
+  const [modalOpen, setModalOpen] = useState(false);
   const [eventos, setEventos] = useState([]);
 
   useEffect(() => {
@@ -52,42 +54,63 @@ export default function Calendar() {
     );
   };
 
-  return (
-    <div className="calendar-container">
-      <FullCalendar
-        plugins={[dayGridPlugin, timeGridPlugin, interactionPlugin]}
-        locale={esLocale}
-        initialView="timeGridWeek"
-        events={eventos}
-        allDaySlot={false}
-        slotDuration="00:30:00"
-        slotMinTime="08:00:00"
-        slotMaxTime="18:00:00"
-        scrollTime="08:00:00"
-        nowIndicator={true}
-        height="75vh"
-        expandRows={false}
-        headerToolbar={{
-          left: "prev,next",
-          center: "title",
-          right: "today,timeGridWeek,timeGridDay",
-        }}
-        eventContent={renderEventContent}
-        dayHeaderClassNames="custom-th-reset" /* Mantiene la clase para aplicar el colchón de separación */
-        dayHeaderContent={(arg) => {
-          const diaSemana = arg.date.toLocaleDateString("es-ES", {
-            weekday: "long",
-          });
-          const numeroDia = arg.date.getDate();
+  const handleEventClick = (info) => {
+    console.log("EVENTO CLICKEADO");
 
-          return (
-            <div className="custom-header-cell">
-              <span className="custom-header-weekday">{diaSemana}</span>
-              <span className="custom-header-daynumber">{numeroDia}</span>
-            </div>
-          );
+    setSelectedEvent(info.event);
+    setModalOpen(true);
+  };
+
+  return (
+    <>
+      <div className="calendar-container">
+        <FullCalendar
+          plugins={[dayGridPlugin, timeGridPlugin, interactionPlugin]}
+          locale={esLocale}
+          initialView="timeGridWeek"
+          events={eventos}
+          allDaySlot={false}
+          slotDuration="00:30:00"
+          slotMinTime="08:00:00"
+          slotMaxTime="18:00:00"
+          scrollTime="08:00:00"
+          nowIndicator={true}
+          height="75vh"
+          expandRows={false}
+          headerToolbar={{
+            left: "prev,next",
+            center: "title",
+            right: "today,timeGridWeek,timeGridDay",
+          }}
+          eventContent={renderEventContent}
+          dayHeaderClassNames="custom-th-reset"
+          dayHeaderContent={(arg) => {
+            const diaSemana = arg.date.toLocaleDateString("es-ES", {
+              weekday: "long",
+            });
+
+            const numeroDia = arg.date.getDate();
+
+            return (
+              <div className="custom-header-cell">
+                <span className="custom-header-weekday">{diaSemana}</span>
+
+                <span className="custom-header-daynumber">{numeroDia}</span>
+              </div>
+            );
+          }}
+          eventClick={handleEventClick}
+        />
+      </div>
+
+      <ReservaModal
+        open={modalOpen}
+        reserva={selectedEvent}
+        onClose={() => {
+          setModalOpen(false);
+          setSelectedEvent(null);
         }}
       />
-    </div>
+    </>
   );
 }

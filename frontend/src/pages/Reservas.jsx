@@ -1,63 +1,75 @@
 import Calendar from "../components/Calendar";
+import CreateReservaModal from "../components/CreateReservaModal";
+import { useState, useEffect } from "react";
 
 export default function Reservas() {
-return ( <div className="space-y-6">
+  const [salas, setSalas] = useState([]);   
+  const [openCreateModal, setOpenCreateModal] = useState(false);
+  const [refresh, setRefresh] = useState(false);
 
-  <div className="
-    bg-white
-    rounded-3xl
-    p-6
-    shadow-xl
-    shadow-slate-200/50
-  ">
+  useEffect(() => {
+    const loadSalas = async () => {
+      try {
+        const response = await fetch("http://localhost:5124/api/Salas");
+        const data = await response.json();
+        setSalas(data);
+      } catch (error) {
+        console.error(error);
+      }
+    };
 
-    <div className="flex justify-between items-center">
+    loadSalas();
+  }, []);
 
-      <div>
-        <h1 className="text-3xl font-bold text-slate-900">
-          Reservas
-        </h1>
+  return (
+    <div className="space-y-5">
 
-        <p className="text-slate-500 mt-1">
-          Gestiona salas, horarios y recursos tecnológicos.
-        </p>
+      {/* HEADER */}
+      <div
+        className="flex flex-col md:flex-row md:items-center md:justify-between gap-5 p-5 rounded-3xl text-white shadow-lg"
+        style={{
+          background: "linear-gradient(135deg, #033E8C, #0460D9)",
+        }}
+      >
+        <div className="flex items-center gap-4">
+
+          <div className="w-14 h-14 rounded-2xl bg-white/15 backdrop-blur-md flex items-center justify-center text-2xl">
+            📅
+          </div>
+
+          <div>
+            <h1 className="text-2xl md:text-3xl font-bold">
+              Calendario de Reservas
+            </h1>
+
+            <p className="text-white/80 text-sm mt-1 max-w-md">
+              Administra disponibilidad de salas y recursos.
+            </p>
+          </div>
+
+        </div>
+
+        <button
+          onClick={() => setOpenCreateModal(true)}
+          className="bg-white text-[#033E8C] px-5 py-2.5 rounded-xl font-semibold shadow-md hover:scale-[1.03] transition"
+        >
+          + Nueva reserva
+        </button>
       </div>
 
-      <button
-        className="
-        bg-indigo-600
-        hover:bg-indigo-700
-        text-white
-        px-6
-        py-3
-        rounded-xl
-        font-medium
-        transition
-        "
-      >
-        Nueva Reserva
-      </button>
+      {/* CALENDARIO */}
+      <div className="bg-white rounded-3xl p-5 shadow-lg border border-slate-200">
+        <Calendar key={refresh}/>
+      </div>
+
+      {/* MODAL */}
+      <CreateReservaModal
+        open={openCreateModal}
+        onClose={() => setOpenCreateModal(false)}
+        salas={salas}
+        onCreated={() =>setRefresh(prev => !prev)}
+      />
 
     </div>
-
-  </div>
-
- <div
-  className="
-  bg-[#f7f7f7]
-  rounded-[32px]
-  p-6
-  shadow-xl
-  shadow-slate-200/50
-  overflow-hidden
-  "
->
-
-  {/* <div className="bg-[#f7f7f7] rounded-[32px] p-6 overflow-hidden h-[85vh]"> */}
-  <Calendar />
-</div>
-
-</div>
-
-);
+  );
 }
