@@ -8,9 +8,13 @@ import {
   FiHome,
   FiChevronRight,
   FiLogOut,
+  FiMenu,
 } from "react-icons/fi";
 
-export default function Sidebar() {
+export default function Sidebar({
+  collapsed,
+  setCollapsed,
+}) {
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -47,36 +51,61 @@ export default function Sidebar() {
 
   return (
     <aside
-      className="
-        w-72 h-screen
+      className={`
+        h-screen
         bg-white
         border-r border-slate-200
         flex flex-col
         px-4 py-5
-      "
+        transition-all duration-300
+        ${collapsed ? "w-20" : "w-72"}
+      `}
     >
-      {/* ================= LOGO ================= */}
+      {/* BOTÓN MINIMIZAR */}
+      <div className="flex justify-end mb-4">
+        <button
+          onClick={() => setCollapsed(!collapsed)}
+          className="
+            p-2 rounded-lg
+            hover:bg-slate-100
+            transition
+          "
+        >
+          <FiMenu size={18} />
+        </button>
+      </div>
+
+      {/* LOGO */}
       <div className="mb-6 text-center">
         <img
           src={logo}
           alt="Logo"
-          className="h-12 mx-auto mb-2"
+          className={`
+            mx-auto mb-2 transition-all duration-300
+            ${collapsed ? "h-8" : "h-12"}
+          `}
         />
 
-        <h1 className="text-base font-bold text-slate-900">
-          Sistema de Reservas
-        </h1>
+        {!collapsed && (
+          <>
+            <h1 className="text-base font-bold text-slate-900">
+              Sistema de Reservas
+            </h1>
 
-        <p className="text-xs text-slate-500">
-          Salas y recursos tecnológicos
-        </p>
+            <p className="text-xs text-slate-500">
+              Salas y recursos tecnológicos
+            </p>
+          </>
+        )}
       </div>
 
-      {/* ================= NAV ================= */}
+      {/* NAV */}
       <div className="flex-1">
-        <p className="text-[11px] uppercase tracking-widest text-slate-400 font-semibold mb-3 px-2">
-          Navegación
-        </p>
+        {!collapsed && (
+          <p className="text-[11px] uppercase tracking-widest text-slate-400 font-semibold mb-3 px-2">
+            Navegación
+          </p>
+        )}
 
         <nav className="space-y-1.5">
           {menuItems.map((item) => {
@@ -86,8 +115,10 @@ export default function Sidebar() {
               <Link
                 key={item.path}
                 to={item.path}
+                title={collapsed ? item.name : ""}
                 className={`
-                  flex items-center justify-between
+                  flex items-center
+                  ${collapsed ? "justify-center" : "justify-between"}
                   px-3 py-2.5
                   rounded-xl
                   text-sm
@@ -102,18 +133,22 @@ export default function Sidebar() {
                 <div className="flex items-center gap-2.5">
                   <span
                     className={
-                      active ? "text-indigo-600" : "text-slate-500"
+                      active
+                        ? "text-indigo-600"
+                        : "text-slate-500"
                     }
                   >
                     {item.icon}
                   </span>
 
-                  <span className="font-medium">
-                    {item.name}
-                  </span>
+                  {!collapsed && (
+                    <span className="font-medium">
+                      {item.name}
+                    </span>
+                  )}
                 </div>
 
-                {active && (
+                {!collapsed && active && (
                   <FiChevronRight size={14} />
                 )}
               </Link>
@@ -122,36 +157,46 @@ export default function Sidebar() {
         </nav>
       </div>
 
-      {/* ================= USER ================= */}
+      {/* USER */}
       <div className="mt-5 pt-4 border-t border-slate-200">
-        
-        <div className="flex items-center gap-3 mb-3">
-          
+        <div
+          className={`flex items-center ${
+            collapsed ? "justify-center" : "gap-3"
+          } mb-3`}
+        >
           <div
             className="
               w-10 h-10
               rounded-full
-              bg-gradient-to-br from-indigo-500 to-blue-600
-              flex items-center justify-center
-              text-white font-semibold
+              bg-gradient-to-br
+              from-indigo-500
+              to-blue-600
+              flex items-center
+              justify-center
+              text-white
+              font-semibold
               text-sm
             "
           >
             {iniciales}
           </div>
 
-          <div className="min-w-0">
-            <p className="text-sm font-semibold text-slate-900 truncate">
-              {usuario}
-            </p>
-          </div>
+          {!collapsed && (
+            <div className="min-w-0">
+              <p className="text-sm font-semibold text-slate-900 truncate">
+                {usuario}
+              </p>
+            </div>
+          )}
         </div>
 
         <button
           onClick={logout}
-          className="
+          title="Cerrar sesión"
+          className={`
             w-full
-            flex items-center justify-center gap-2
+            flex items-center
+            ${collapsed ? "justify-center" : "justify-center gap-2"}
             py-2
             rounded-lg
             border border-slate-200
@@ -161,10 +206,10 @@ export default function Sidebar() {
             hover:text-red-600
             hover:border-red-200
             transition-all
-          "
+          `}
         >
           <FiLogOut size={16} />
-          Cerrar sesión
+          {!collapsed && "Cerrar sesión"}
         </button>
       </div>
     </aside>

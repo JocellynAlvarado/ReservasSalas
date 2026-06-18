@@ -2,8 +2,8 @@ import Calendar from "../components/Calendar";
 import CreateReservaModal from "../components/CreateReservaModal";
 import { useState, useEffect } from "react";
 
-export default function Reservas() {
-  const [salas, setSalas] = useState([]);   
+export default function Reservas({ collapsed }) {
+  const [salas, setSalas] = useState([]);
   const [openCreateModal, setOpenCreateModal] = useState(false);
   const [refresh, setRefresh] = useState(false);
 
@@ -23,7 +23,6 @@ export default function Reservas() {
 
   return (
     <div className="space-y-5">
-
       {/* HEADER */}
       <div
         className="flex flex-col md:flex-row md:items-center md:justify-between gap-5 p-5 rounded-3xl text-white shadow-lg"
@@ -32,7 +31,6 @@ export default function Reservas() {
         }}
       >
         <div className="flex items-center gap-4">
-
           <div className="w-14 h-14 rounded-2xl bg-white/15 backdrop-blur-md flex items-center justify-center text-2xl">
             📅
           </div>
@@ -46,7 +44,6 @@ export default function Reservas() {
               Administra disponibilidad de salas y recursos.
             </p>
           </div>
-
         </div>
 
         <button
@@ -59,7 +56,10 @@ export default function Reservas() {
 
       {/* CALENDARIO */}
       <div className="bg-white rounded-3xl p-5 shadow-lg border border-slate-200">
-        <Calendar key={refresh}/>
+        <Calendar
+          key={refresh}
+          collapsed={collapsed}
+        />
       </div>
 
       {/* MODAL */}
@@ -67,9 +67,11 @@ export default function Reservas() {
         open={openCreateModal}
         onClose={() => setOpenCreateModal(false)}
         salas={salas}
-        onCreated={() =>setRefresh(prev => !prev)}
+        onCreated={() => setRefresh((prev) => !prev)}
       />
-
     </div>
   );
+
+
+
 }

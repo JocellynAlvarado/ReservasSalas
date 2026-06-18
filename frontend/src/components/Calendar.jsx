@@ -4,13 +4,15 @@ import interactionPlugin from "@fullcalendar/interaction";
 import timeGridPlugin from "@fullcalendar/timegrid";
 import esLocale from "@fullcalendar/core/locales/es";
 import ReservaModal from "./ReservaModal";
-import { useEffect, useState } from "react";
 import { obtenerReservas } from "../services/reservaService";
 import { mapearReservasAEventos } from "../services/calendarService";
+import { useEffect, useRef, useState } from "react";
 
 import "./calendar-custom.css";
 
-export default function Calendar() {
+export default function Calendar({ collapsed }) {
+  const calendarRef = useRef(null);
+
   const [selectedEvent, setSelectedEvent] = useState(null);
   const [modalOpen, setModalOpen] = useState(false);
   const [eventos, setEventos] = useState([]);
@@ -18,6 +20,15 @@ export default function Calendar() {
   useEffect(() => {
     cargarReservas();
   }, []);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      const calendarApi = calendarRef.current?.getApi();
+      calendarApi?.updateSize();
+    }, 350);
+
+    return () => clearTimeout(timer);
+  }, [collapsed]);
 
   const cargarReservas = async () => {
     try {
@@ -33,10 +44,14 @@ export default function Calendar() {
 
     return (
       <div className="custom-event-card">
-        <div className="custom-event-title">{eventInfo.event.title}</div>
-        <div className="custom-event-time">{eventInfo.timeText}</div>
+        <div className="custom-event-title">
+          {eventInfo.event.title}
+        </div>
 
-        {/* Renderizado de Avatares apilados estilo UI moderna */}
+        <div className="custom-event-time">
+          {eventInfo.timeText}
+        </div>
+
         {avatars && avatars.length > 0 && (
           <div className="custom-event-avatars">
             {avatars.slice(0, 3).map((src, i) => (
@@ -55,8 +70,6 @@ export default function Calendar() {
   };
 
   const handleEventClick = (info) => {
-    console.log("EVENTO CLICKEADO");
-
     setSelectedEvent(info.event);
     setModalOpen(true);
   };
@@ -65,7 +78,12 @@ export default function Calendar() {
     <>
       <div className="calendar-container">
         <FullCalendar
-          plugins={[dayGridPlugin, timeGridPlugin, interactionPlugin]}
+          ref={calendarRef}
+          plugins={[
+            dayGridPlugin,
+            timeGridPlugin,
+            interactionPlugin,
+          ]}
           locale={esLocale}
           initialView="timeGridWeek"
           events={eventos}
@@ -85,17 +103,24 @@ export default function Calendar() {
           eventContent={renderEventContent}
           dayHeaderClassNames="custom-th-reset"
           dayHeaderContent={(arg) => {
-            const diaSemana = arg.date.toLocaleDateString("es-ES", {
-              weekday: "long",
-            });
+            const diaSemana = arg.date.toLocaleDateString(
+              "es-ES",
+              {
+                weekday: "long",
+              }
+            );
 
             const numeroDia = arg.date.getDate();
 
             return (
               <div className="custom-header-cell">
-                <span className="custom-header-weekday">{diaSemana}</span>
+                <span className="custom-header-weekday">
+                  {diaSemana}
+                </span>
 
-                <span className="custom-header-daynumber">{numeroDia}</span>
+                <span className="custom-header-daynumber">
+                  {numeroDia}
+                </span>
               </div>
             );
           }}
