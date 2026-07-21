@@ -5,7 +5,7 @@ using backend.Services;
 namespace backend.Controllers;
 
 [ApiController]
-[Route("api/[controller]")]
+[Route("[controller]")]
 public class AuthController : ControllerBase
 {
     private readonly ActiveDirectoryService _ad;
@@ -34,9 +34,17 @@ public class AuthController : ControllerBase
             });
         }
 
+        // return Ok(new
+        // {
+        //     message = "Login correcto"
+        // });
+        var nombre = _ad.GetUserName(request.Usuario);
+
         return Ok(new
         {
-            message = "Login correcto"
+            message = "Login correcto",
+            usuario = request.Usuario,
+            nombre = nombre
         });
     }
 }
