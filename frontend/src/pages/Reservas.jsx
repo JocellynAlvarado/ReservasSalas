@@ -1,6 +1,7 @@
 import Calendar from "../components/Calendar";
 import CreateReservaModal from "../components/CreateReservaModal";
 import { useState, useEffect } from "react";
+import api from "../services/api"; // Ajusta la ruta si api.js está en otra carpeta
 
 export default function Reservas({ collapsed }) {
   const [salas, setSalas] = useState([]);
@@ -10,11 +11,10 @@ export default function Reservas({ collapsed }) {
   useEffect(() => {
     const loadSalas = async () => {
       try {
-        const response = await fetch("http://localhost:5124/api/Salas");
-        const data = await response.json();
-        setSalas(data);
+        const response = await api.get("/Salas");
+        setSalas(response.data);
       } catch (error) {
-        console.error(error);
+        console.error("Error al cargar salas:", error);
       }
     };
 
@@ -56,10 +56,7 @@ export default function Reservas({ collapsed }) {
 
       {/* CALENDARIO */}
       <div className="bg-white rounded-3xl p-5 shadow-lg border border-slate-200">
-        <Calendar
-          key={refresh}
-          collapsed={collapsed}
-        />
+        <Calendar key={refresh} collapsed={collapsed} />
       </div>
 
       {/* MODAL */}
@@ -71,7 +68,4 @@ export default function Reservas({ collapsed }) {
       />
     </div>
   );
-
-
-
 }

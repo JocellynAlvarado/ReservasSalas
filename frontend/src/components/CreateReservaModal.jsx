@@ -1,4 +1,5 @@
 import { useState } from "react";
+import api from "../services/api";
 
 export default function CreateReservaModal({
   open,
@@ -12,39 +13,74 @@ export default function CreateReservaModal({
   const [fechaFin, setFechaFin] = useState("");
   const [solicitante, setSolicitante] = useState("");
   const [descripcion, setDescripcion] = useState("");
+  const [mensaje, setMensaje] = useState("");
 
   if (!open) return null;
 
-  const handleGuardar = async () => {
-    try {
-      const reserva = {
-        titulo,
-        salaId: Number(salaId),
-        fechaInicio,
-        fechaFin,
-        solicitante,
-        descripcion,
-      };
+  // const handleGuardar = async () => {
+  //   try {
+  //     const reserva = {
+  //       titulo,
+  //       salaId: Number(salaId),
+  //       fechaInicio,
+  //       fechaFin,
+  //       solicitante,
+  //       descripcion,
+  //     };
 
-      const response = await fetch("http://localhost:5124/api/Reservas", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(reserva),
-      });
+  //     const response = await fetch("http://localhost:5124/api/Reservas", {
+  //       method: "POST",
+  //       headers: {
+  //         "Content-Type": "application/json",
+  //       },
+  //       body: JSON.stringify(reserva),
+  //     });
 
-      if (!response.ok) {
-        throw new Error("No fue posible crear la reserva");
-      }
+  //     if (!response.ok) {
+  //       throw new Error("No fue posible crear la reserva");
+  //     }
 
-      if (onCreated) onCreated();
+  //     if (onCreated) onCreated();
 
-      onClose();
-    } catch (error) {
-      alert(error.message);
-    }
-  };
+  //     onClose();
+  //   } catch (error) {
+  //     alert(error.message);
+  //   }
+  // };
+
+const handleGuardar = async () => {
+  try {
+    const reserva = {
+      titulo,
+      salaId: Number(salaId),
+      fechaInicio,
+      fechaFin,
+      solicitante,
+      descripcion,
+    };
+
+    await api.post("/Reservas", reserva);
+
+    setTitulo("");
+    setSalaId("");
+    setFechaFin("");
+    setFechaInicio("");
+    setSolicitante("");
+    setDescripcion("");
+
+    if (onCreated) onCreated();
+
+    onClose();
+  } catch (error) {
+    console.error(error);
+
+    alert(
+      error.response?.data?.message ||
+      "No fue posible crear la reserva"
+    );
+  }
+};
+
 
   const inputClass =
     "w-full border border-slate-200 rounded-xl p-3 text-sm text-slate-700 placeholder-slate-400 outline-none focus:border-[#0511F2] focus:ring-2 focus:ring-[#0511F2]/20 transition-all bg-slate-50/50 focus:bg-white";

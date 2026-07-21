@@ -1,10 +1,6 @@
-import axios from 'axios';
-
-const API_URL = 'http://localhost:5124/api/reservas';
+import api from './api';
 
 export const obtenerReservas = async () => {
-
-    const response = await axios.get(API_URL);
-
+    const response = await api.get('/reservas');
     return response.data;
 }

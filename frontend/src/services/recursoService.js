@@ -1,28 +1,20 @@
-const API = "http://localhost:5124/api/recursos";
+import api from "./api";
 
 export async function getRecursos() {
-  const res = await fetch(API);
-  return res.json();
+  const response = await api.get("/recursos");
+  return response.data;
 }
 
 export async function createRecurso(data) {
-  const res = await fetch(API, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(data),
-  });
-  return res.json();
+  const response = await api.post("/recursos", data);
+  return response.data;
 }
 
 export async function updateRecurso(id, data) {
-  const res = await fetch(`${API}/${id}`, {
-    method: "PUT",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(data),
-  });
-  return res.json();
+  const response = await api.put(`/recursos/${id}`, data);
+  return response.data;
 }
 
 export async function deleteRecurso(id) {
-  await fetch(`${API}/${id}`, { method: "DELETE" });
+  await api.delete(`/recursos/${id}`);
 }

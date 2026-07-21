@@ -1,36 +1,20 @@
-const API = "http://localhost:5124/api/salas";
+import api from "./api";
 
 export async function getSalas() {
-  const response = await fetch(API);
-  return await response.json();
+  const response = await api.get("/salas");
+  return response.data;
 }
 
 export async function createSala(data) {
-  const response = await fetch(API, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify(data),
-  });
-
-  return await response.json();
+  const response = await api.post("/salas", data);
+  return response.data;
 }
 
 export async function updateSala(id, data) {
-  const response = await fetch(`${API}/${id}`, {
-    method: "PUT",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify(data),
-  });
-
-  return await response.json();
+  const response = await api.put(`/salas/${id}`, data);
+  return response.data;
 }
 
 export async function deleteSala(id) {
-  await fetch(`${API}/${id}`, {
-    method: "DELETE",
-  });
+  await api.delete(`/salas/${id}`);
 }
